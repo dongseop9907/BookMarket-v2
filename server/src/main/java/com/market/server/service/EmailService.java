@@ -21,6 +21,11 @@ public class EmailService {
 
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.required", "true");
+        props.put("mail.smtp.ssl.protocols", "TLSv1.2");
+        props.put("mail.smtp.connectiontimeout", "15000");
+        props.put("mail.smtp.timeout", "15000");
+        props.put("mail.smtp.writetimeout", "15000");
         props.put("mail.smtp.starttls.enable", "true");
         props.put("mail.smtp.host", host);
         props.put("mail.smtp.port", port);
@@ -32,11 +37,11 @@ public class EmailService {
             }
         });
 
-        Message message = new MimeMessage(session);
+        MimeMessage message = new MimeMessage(session);
         message.setFrom(new InternetAddress(from));
         message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient, false));
-        message.setSubject("[BookMarket] 이메일 인증번호");
-        message.setText("BookMarket 회원가입 인증번호는 " + code + " 입니다. 10분 이내에 입력해 주세요.");
+        message.setSubject("[BookMarket] 이메일 인증번호", "UTF-8");
+        message.setText("BookMarket 회원가입 인증번호는 " + code + " 입니다. 10분 이내에 입력해 주세요.", "UTF-8");
         Transport.send(message);
     }
 

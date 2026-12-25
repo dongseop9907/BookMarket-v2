@@ -43,6 +43,11 @@ public class EmailSendServlet extends HttpServlet {
                     .put("ok", true)
                     .put("expiresInSeconds", 600));
         } catch (Exception e) {
+            Throwable cause = e;
+            while (cause != null) {
+                getServletContext().log("SMTP_ERROR_TYPE=" + cause.getClass().getName());
+                cause = cause.getCause();
+            }
             JsonUtil.write(response, 500, JsonUtil.error("EMAIL_SEND_FAILED", "인증번호 발송에 실패했습니다."));
         }
     }
